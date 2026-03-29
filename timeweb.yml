@@ -1,0 +1,9 @@
+# Timeweb Cloud App Platform Configuration
+# Docs: https://timeweb.cloud/docs/apps
+
+apps:
+  - name: bublik-frontend
+    framework: react
+    build_command: npm run build
+    publish_dir: dist
+    node_version: "20"

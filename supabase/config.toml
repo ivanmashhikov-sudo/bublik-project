@@ -1,0 +1,22 @@
+project_id = "nwmuudlhbywxjftxrfce"
+
+[functions.process-payment]
+verify_jwt = false
+
+[functions.payment-webhook]
+verify_jwt = false
+
+[functions.send-otp]
+verify_jwt = false
+
+[functions.verify-otp]
+verify_jwt = false
+
+[functions.create-order]
+verify_jwt = false
+
+[functions.send-telegram]
+verify_jwt = false
+
+[functions.geocode]
+verify_jwt = false

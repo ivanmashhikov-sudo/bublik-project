@@ -1,0 +1,56 @@
+<IfModule mod_headers.c>
+    # Базовые security headers
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    
+    # HSTS (HTTPS only, 1 год)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    
+    # CSP - политика контентной безопасности
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://api-maps.yandex.ru; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co https://*.yandex.net https://images.unsplash.com blob:; connect-src 'self' https://*.supabase.co https://nwmuudlhbywxjftxrfce.supabase.co wss://*.supabase.co https://api-maps.yandex.ru https://geocode-maps.yandex.ru; frame-src 'self'; frame-ancestors 'self';"
+    
+    # Удаление заголовков, раскрывающих сервер
+    Header unset X-Powered-By
+    Header unset Server
+</IfModule>
+
+# Принудительный HTTPS
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Сжатие
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Кэширование статики
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+</IfModule>
+
+# Запрет доступа к скрытым файлам
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Запрет листинга директорий
+Options -Indexes
+
+# Защита от PHP-injection
+<IfModule mod_php.c>
+    php_flag allow_url_fopen off
+    php_flag allow_url_include off
+</IfModule>

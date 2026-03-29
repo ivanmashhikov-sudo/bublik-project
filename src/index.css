@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Comfortaa';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: local('Comfortaa'), url('/fonts/Comfortaa-Regular.woff2') format('woff2');
+  unicode-range: U+0400-0451, U+0490-0491, U+04B0-04B1, U+0410-044F;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: local('Nunito'), url('/fonts/Nunito-Regular.woff2') format('woff2');
+  unicode-range: U+0400-0451, U+0490-0491, U+04B0-04B1, U+0410-044F;
+}
+
+@layer base {
+  :root {
+    --background: 35 30% 97%;
+    --foreground: 25 30% 12%;
+
+    --card: 35 25% 99%;
+    --card-foreground: 25 30% 12%;
+
+    --popover: 35 25% 99%;
+    --popover-foreground: 25 30% 12%;
+
+    --primary: 28 90% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 42 85% 55%;
+    --secondary-foreground: 25 30% 12%;
+
+    --muted: 35 20% 93%;
+    --muted-foreground: 25 10% 50%;
+
+    --accent: 42 85% 55%;
+    --accent-foreground: 25 30% 12%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 28 90% 52%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 35 25% 96%;
+    --sidebar-foreground: 25 30% 12%;
+    --sidebar-primary: 28 90% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 42 85% 55%;
+    --sidebar-accent-foreground: 25 30% 12%;
+    --sidebar-border: 30 15% 88%;
+    --sidebar-ring: 28 90% 52%;
+  }
+
+  .dark {
+    --background: 25 20% 8%;
+    --foreground: 35 20% 92%;
+
+    --card: 25 20% 11%;
+    --card-foreground: 35 20% 92%;
+
+    --popover: 25 20% 11%;
+    --popover-foreground: 35 20% 92%;
+
+    --primary: 28 90% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 42 70% 40%;
+    --secondary-foreground: 35 20% 92%;
+
+    --muted: 25 15% 18%;
+    --muted-foreground: 35 10% 55%;
+
+    --accent: 42 70% 40%;
+    --accent-foreground: 35 20% 92%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 15% 20%;
+    --input: 25 15% 20%;
+    --ring: 28 90% 52%;
+
+    --sidebar-background: 25 20% 10%;
+    --sidebar-foreground: 35 20% 92%;
+    --sidebar-primary: 28 90% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 25 15% 18%;
+    --sidebar-accent-foreground: 35 20% 92%;
+    --sidebar-border: 25 15% 20%;
+    --sidebar-ring: 28 90% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Comfortaa', system-ui, -apple-system, cursive;
+  }
+}
