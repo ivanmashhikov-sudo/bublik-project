@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS public.inventory_movements (
 -- 4. Product ingredients (linking menu items to inventory)
 CREATE TABLE IF NOT EXISTS public.product_ingredients (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    product_id UUID REFERENCES public.products(id) ON DELETE CASCADE,
+    product_id UUID REFERENCES public.menu_items(id) ON DELETE CASCADE,
     ingredient_id UUID REFERENCES public.inventory_items(id) ON DELETE CASCADE,
     quantity_per_unit NUMERIC(10,3) DEFAULT 1,  -- how much of ingredient per product unit
     created_at TIMESTAMPTZ DEFAULT NOW(),

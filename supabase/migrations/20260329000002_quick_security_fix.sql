@@ -19,10 +19,8 @@ SELECT
   payment_status
 FROM public.orders;
 
--- 2. Policy for public view
-DROP POLICY IF EXISTS "order_status_public" ON public.order_status_public;
-CREATE POLICY "order_status_public" ON public.order_status_public
-FOR SELECT USING (true);
+-- 2. Grant access to public view
+GRANT SELECT ON public.order_status_public TO anon, authenticated;
 
 -- 3. Remove the insecure policy
 DROP POLICY IF EXISTS "orders_select_by_id" ON public.orders;

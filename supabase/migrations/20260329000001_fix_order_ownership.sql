@@ -167,10 +167,8 @@ SELECT
   created_at
 FROM public.orders;
 
--- Grant public read access to the view
-DROP POLICY IF EXISTS "order_status_public" ON public.order_status_public;
-CREATE POLICY "order_status_public" ON public.order_status_public
-FOR SELECT USING (true);
+-- Grant public read access to the view (RLS bypassed for views)
+GRANT SELECT ON public.order_status_public TO anon, authenticated;
 
 -- =====================================================
 -- QUICK FIX: Remove sensitive data from public view
@@ -194,9 +192,7 @@ SELECT
 FROM public.orders o
 LEFT JOIN public.locations l ON o.pickup_location_id = l.id;
 
--- Step 2: Grant access
-DROP POLICY IF EXISTS "order_status_view_all" ON public.order_status_view;
-CREATE POLICY "order_status_view_all" ON public.order_status_view
-FOR SELECT USING (true);
+-- Step 2: Grant access to order_status_view
+GRANT SELECT ON public.order_status_view TO anon, authenticated;
 
 -- Step 3: Update frontend to use this view (via supabase.rpc or direct query)
