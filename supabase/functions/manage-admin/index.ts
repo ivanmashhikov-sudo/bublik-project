@@ -1,6 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { logSecurity, logInfo, logError, SecurityEventType } from "./_shared/logger.ts";
+import { logSecurity, logInfo, logError, SecurityEventType } from "../_shared/logger.ts";
 
 const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") || "*").split(",").map(s => s.trim());
 const corsHeaders = {
