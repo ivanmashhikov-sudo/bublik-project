@@ -1,58 +1,44 @@
-# 🍩 Бублик — Cafe Delivery
+# Bublik Delivery — Cafe Delivery Platform / Платформа доставки
 
-Готовый сайт доставки еды (пиццерия + шаурма) с админ-панелью.
+A web application project for a food-delivery business, including customer-facing ordering and administrative workflows.
 
-## 🚀 Деплой
+Веб-приложение для бизнеса доставки еды: пользовательский заказ и административные рабочие процессы.
 
-См. [ПАКЕТ_ПЕРЕДАЧИ.md](./ПАКЕТ_ПЕРЕДАЧИ.md)
+## Stack / Технологии
 
-## 🛠 Технологии
+- React + TypeScript
+- Tailwind CSS + Radix UI
+- Supabase PostgreSQL
+- Supabase Edge Functions
+- Maps and payment integration points / Интеграции карт и платежей
 
-- **Frontend:** React + TypeScript + Tailwind + Radix UI
-- **Backend:** Supabase (Edge Functions)
-- **База данных:** Supabase PostgreSQL
-- **Карты:** Яндекс.Карты
-- **Оплата:** VTB YooKassa
+## Repository structure / Структура
 
-## 📁 Структура
+- `src/components` — UI components / компоненты интерфейса
+- `src/pages` — application pages / страницы приложения
+- `src/pages/admin` — admin area / административная панель
+- `supabase/functions` — Edge Functions
+- `supabase/migrations` — database migrations / миграции базы данных
 
-```
-src/
-├── components/     # UI компоненты
-├── pages/         # Страницы
-│   ├── admin/     # Админ-панель
-│   └── ...
-├── hooks/         # React хуки
-├── lib/           # Утилиты
-└── ...
-
-supabase/
-├── functions/     # Edge Functions
-└── migrations/     # SQL миграции
-```
-
-## ⚙️ Локальная разработка
+## Local development / Локальный запуск
 
 ```bash
 npm install
 npm run dev
 ```
 
-## 📦 Сборка
+Build / Сборка:
 
 ```bash
 npm run build
 ```
 
-## 🔐 Переменные окружения
+## Notes / Примечания
 
-```
-VITE_SUPABASE_URL=
-VITE_SUPABASE_KEY=
-```
+See the deployment and security documentation in this repository before configuring a live environment. Never commit real credentials or secret keys.
 
-## 📊 Админ-панель
+Перед настройкой production-среды изучите документацию по развёртыванию и безопасности. Не добавляйте реальные учётные данные и секретные ключи в репозиторий.
 
-`/admin` — управление меню, заказами, точками, клиентами, складом
+## Author / Автор
 
-`/admin/kds` — экран для кухни
+[ivanmashhikov-sudo](https://github.com/ivanmashhikov-sudo)
